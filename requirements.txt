@@ -1,4 +1,8 @@
 requests>=2.31
 boto3>=1.34
 pyrage==1.2.5
-esphome-device-builder[esphome]==1.17.2
+# 与 dashboard 镜像(esphome/esphome:latest)保持同一版本。版本不一致时,
+# 新版 ESP8266 Arduino 原生工具链不再生成 platformio.ini,旧接收端打包
+# 产物时仍强制要求它,远端构建会报 build_dir_missing。
+esphome-device-builder[esphome]==1.28.1
+esphome==2026.11.2
